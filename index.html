@@ -49,9 +49,10 @@ html,body{
     width:130px;
     height:130px;
     border-radius:50%;
-    background: radial-gradient(circle at 35% 35%, #fff, #ddd 60%, #aaa);
+    background: radial-gradient(circle at 35% 35%, #e2e1e1, #bebdbd 60%, #aaa);
     box-shadow:0 0 50px rgba(255,200,255,0.9);
     animation:pulse 4s ease-in-out infinite;
+    filter: blur(20px);
 }
 
 @keyframes pulse{
@@ -247,11 +248,11 @@ let clickedStars = 0;
 document.querySelector(".start-btn").onclick = () => {
     intro.style.display="none";
     music.play();
-    document.getElementById("guideText").style.opacity="1";
+    document.getElementById("guideText").style.display="block";
     createStars(35);
 };
 
-document.getElementById("guideText").style.opacity="0";
+document.getElementById("guideText").style.display="none";
 
 function createStars(num){
     for(let i=0;i<num;i++){
