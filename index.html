@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Cinematic Edition — 08/03</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:#0b1410;
+    color:#8cffb0;
+    font-family:Consolas, monospace;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* Scanline */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events:none;
+}
+
+/* Screen */
+.screen{
+    width:100%;
+    max-width:850px;
+    padding:40px;
+    border:1px solid rgba(140,255,176,0.3);
+    box-shadow:0 0 50px rgba(0,255,120,0.1);
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(6px);
+    position:relative;
+    transition:0.6s;
+}
+
+/* Zoom effect */
+.zoom{
+    transform:scale(1.05);
+}
+
+/* Radar */
+.radar{
+    position:absolute;
+    top:-80px;
+    right:-80px;
+    width:180px;
+    height:180px;
+    border:1px solid rgba(255,105,180,0.3);
+    border-radius:50%;
+    animation:rotate 8s linear infinite;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Title */
+.title{
+    color:#ff6b9d;
+    margin-bottom:20px;
+    letter-spacing:3px;
+}
+
+/* Text */
+.text{
+    white-space:pre-line;
+    line-height:1.8;
+    min-height:280px;
+    font-size:15px;
+}
+
+.pink{
+    color:#ff6b9d;
+    text-shadow:0 0 15px rgba(255,105,157,0.8);
+}
+
+/* Cursor */
+.cursor{
+    display:inline-block;
+    width:8px;
+    background:#ff6b9d;
+    margin-left:4px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+}
+
+/* Flash */
+.flash{
+    background:#1a0f16 !important;
+}
+
+/* Loading screen */
+.loader{
+    position:fixed;
+    inset:0;
+    background:#0b1410;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    color:#ff6b9d;
+    z-index:10;
+}
+
+/* Hearts */
+@keyframes floatUp{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .screen{padding:25px;}
+    .text{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    INITIALIZING SYSTEM... <span id="percent">0%</span>
+</div>
+
+<div class="screen">
+    <div class="radar"></div>
+    <div class="title">SECURE TRANSMISSION — 08.03</div>
+    <div class="text" id="text"></div>
+</div>
+
+<audio id="music" preload="auto">
+    <source src="hon-ca-yeu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const loader = document.getElementById("loader");
+    const percent = document.getElementById("percent");
+    const textEl = document.getElementById("text");
+    const music = document.getElementById("music");
+    const screen = document.querySelector(".screen");
+
+    let load = 0;
+
+    const loadInterval = setInterval(()=>{
+        load++;
+        percent.innerText = load + "%";
+        if(load >= 100){
+            clearInterval(loadInterval);
+            loader.style.display="none";
+            startTyping();
+        }
+    },20);
+
+    const message = `
+Kết nối thành công...
+Nguồn phát: Năm 2027.
+
+Xin chào Lý.
+
+Nếu em đang đọc được những dòng này,
+nghĩa là anh đã hoàn thành một chặng đường.
+
+Có những ngày trực đêm rất mệt.
+Có những lúc nhớ em nhiều hơn mức cho phép.
+
+Nhưng điều chưa từng thay đổi —
+
+Anh vẫn yêu Lý như ngày 08/03 này.
+Thậm chí nhiều hơn.
+
+Em chính là điểm sáng màu hồng duy nhất
+trong những ngày xanh rêu kỷ luật của anh.
+
+Happy Women’s Day,
+cô gái của một chiến sĩ.
+`;
+
+    let i = 0;
+    let triggered = false;
+
+    function startTyping(){
+        type();
+    }
+
+    function type(){
+        if(i < message.length){
+
+            if(message.substr(i,3) === "Lý"){
+                textEl.innerHTML += "<span class='pink'>Lý</span>";
+                i += 3;
+            } else {
+                textEl.innerHTML += message.charAt(i);
+                i++;
+            }
+
+            if(!triggered && textEl.innerText.includes("Xin chào Lý.")){
+                cinematicMoment();
+                triggered = true;
+            }
+
+            setTimeout(type, 28);
+        } else {
+            textEl.innerHTML += "<span class='cursor'></span>";
+        }
+    }
+
+    function cinematicMoment(){
+
+        document.body.classList.add("flash");
+        setTimeout(()=>document.body.classList.remove("flash"),300);
+
+        screen.classList.add("zoom");
+
+        music.volume = 0;
+        music.play();
+
+        let fade = setInterval(()=>{
+            if(music.volume < 1){
+                music.volume += 0.05;
+            } else {
+                clearInterval(fade);
+            }
+        },150);
+
+        let heartRain = setInterval(() => {
+
+                for(let j=0;j<12;j++){
+                    createHeart();
+                }
+
+            }, 800);
+
+            /* Dừng sau 12 giây để không lag */
+            setTimeout(()=>{
+                clearInterval(heartRain);
+            }, 12000);
+    }
+
+    function createHeart(){
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤";
+        heart.style.position="fixed";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = (Math.random()*25+15)+"px";
+        heart.style.color="#ff6b9d";
+        heart.style.opacity = Math.random();
+        heart.style.animation="floatUp 4s linear forwards";
+
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    }
+
+
+});
+</script>
+
+</body>
+</html>
