@@ -2,281 +2,325 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Officer Cinematic Edition — 08/03</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bầu Trời Sao Dành Riêng Cho Em</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family:'Segoe UI',sans-serif;
+}
 
-body{
-    background:#0b1410;
-    color:#8cffb0;
-    font-family:Consolas, monospace;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
+html,body{
+    height:100%;
     overflow:hidden;
+    color:white;
+    background: radial-gradient(circle at bottom, #1a0033 0%, #000010 70%);
 }
 
-/* Scanline */
-body::after{
-    content:"";
+/* 🌌 Galaxy */
+.galaxy{
     position:fixed;
-    inset:0;
-    background:repeating-linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.02) 0px,
-        rgba(255,255,255,0.02) 1px,
-        transparent 1px,
-        transparent 3px
-    );
-    pointer-events:none;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+    background:
+        radial-gradient(circle at 40% 50%, rgba(255,150,255,0.15), transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(150,200,255,0.15), transparent 50%);
+    animation: galaxyMove 90s linear infinite;
+    transform:rotate(20deg);
 }
 
-/* Screen */
-.screen{
-    width:100%;
-    max-width:850px;
-    padding:40px;
-    border:1px solid rgba(140,255,176,0.3);
-    box-shadow:0 0 50px rgba(0,255,120,0.1);
-    background:rgba(0,0,0,0.5);
-    backdrop-filter:blur(6px);
-    position:relative;
-    transition:0.6s;
+@keyframes galaxyMove{
+    from{transform:rotate(20deg) translateX(0);}
+    to{transform:rotate(20deg) translateX(-200px);}
 }
 
-/* Zoom effect */
-.zoom{
-    transform:scale(1.05);
-}
-
-/* Radar */
-.radar{
-    position:absolute;
-    top:-80px;
-    right:-80px;
-    width:180px;
-    height:180px;
-    border:1px solid rgba(255,105,180,0.3);
+/* 🌙 Moon */
+.moon{
+    position:fixed;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:130px;
+    height:130px;
     border-radius:50%;
-    animation:rotate 8s linear infinite;
+    background: radial-gradient(circle at 35% 35%, #fff, #ddd 60%, #aaa);
+    box-shadow:0 0 50px rgba(255,200,255,0.9);
+    animation:pulse 4s ease-in-out infinite;
 }
 
-@keyframes rotate{
-    from{transform:rotate(0deg);}
-    to{transform:rotate(360deg);}
+@keyframes pulse{
+    0%{box-shadow:0 0 30px rgba(255,200,255,0.6);}
+    50%{box-shadow:0 0 70px rgba(255,200,255,1);}
+    100%{box-shadow:0 0 30px rgba(255,200,255,0.6);}
 }
 
-/* Title */
-.title{
-    color:#ff6b9d;
-    margin-bottom:20px;
-    letter-spacing:3px;
-}
-
-/* Text */
-.text{
-    white-space:pre-line;
-    line-height:1.8;
-    min-height:280px;
-    font-size:15px;
-}
-
-.pink{
-    color:#ff6b9d;
-    text-shadow:0 0 15px rgba(255,105,157,0.8);
-}
-
-/* Cursor */
-.cursor{
-    display:inline-block;
-    width:8px;
-    background:#ff6b9d;
-    margin-left:4px;
-    animation:blink 1s infinite;
+/* Guide text */
+.guide{
+    position:fixed;
+    top:22%;
+    width:100%;
+    text-align:center;
+    font-size:13px;
+    opacity:0;
+    padding:0 20px;
+    animation: blink 2s infinite;
+    transition:1s;
+    z-index:6;
 }
 
 @keyframes blink{
-    0%,50%,100%{opacity:1;}
-    25%,75%{opacity:0;}
+    0%{opacity:0.3;}
+    50%{opacity:0.8;}
+    100%{opacity:0.3;}
 }
 
-/* Flash */
-.flash{
-    background:#1a0f16 !important;
-}
 
-/* Loading screen */
-.loader{
+/* Shooting star */
+.shooting-star{
     position:fixed;
-    inset:0;
-    background:#0b1410;
+    width:2px;
+    height:80px;
+    background:linear-gradient(white, transparent);
+    transform:rotate(45deg);
+    animation:shoot 6s linear infinite;
+}
+
+@keyframes shoot{
+    0%{top:-100px; left:100%;}
+    100%{top:100%; left:-100px;}
+}
+
+/* Intro */
+.intro{
+    position:fixed;
+    width:100%;
+    height:100%;
     display:flex;
+    flex-direction:column;
     justify-content:center;
     align-items:center;
-    font-size:22px;
-    color:#ff6b9d;
+    text-align:center;
+    padding:20px;
+    z-index:5;
+}
+
+.intro h1{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.start-btn{
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    background:#ffb3ff;
+    color:#1a0033;
+    font-weight:bold;
+}
+
+/* Music button */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(255,255,255,0.2);
+    border:none;
+    border-radius:50%;
+    width:40px;
+    height:40px;
+    color:white;
     z-index:10;
 }
 
-/* Hearts */
-@keyframes floatUp{
-    to{
-        transform:translateY(-120vh);
-        opacity:0;
-    }
+/* Stars */
+.star{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+    z-index:3;
 }
 
-/* Mobile */
-@media(max-width:768px){
-    .screen{padding:25px;}
-    .text{font-size:14px;}
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    background:rgba(255,200,255,0.25);
+    backdrop-filter:blur(10px);
+    padding:12px 16px;
+    border-radius:14px;
+    font-size:13px;
+    max-width:75%;
+    transition:opacity 1s;
+    z-index:6;
+}
+
+/* Final */
+.final{
+    position:fixed;
+    bottom:12%;
+    width:100%;
+    text-align:center;
+    font-size:15px;
+    padding:0 20px;
+    opacity:0;
+    transition:1s;
+    z-index:6;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    color:#ff80bf;
+    font-size:18px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-100vh); opacity:0;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="loader" id="loader">
-    INITIALIZING SYSTEM... <span id="percent">0%</span>
+<div class="galaxy"></div>
+<div class="moon"></div>
+<div class="shooting-star"></div>
+<div class="guide" id="guideText">
+    💫 Chạm vào những ngôi sao để đọc điều đặc biệt dành cho em
 </div>
 
-<div class="screen">
-    <div class="radar"></div>
-    <div class="title">SECURE TRANSMISSION — 08.03</div>
-    <div class="text" id="text"></div>
-</div>
 
-<audio id="music" preload="auto">
-    <source src="hon-ca-yeu.mp3" type="audio/mpeg">
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="bgMusic" loop>
+<source src="hon-ca-yeu.mp3" type="audio/mpeg">
 </audio>
 
+<div class="intro">
+    <h1>Có một bầu trời chỉ dành riêng cho em...</h1>
+    <button class="start-btn">Chạm để bắt đầu 💜</button>
+</div>
+
+<div class="final" id="finalMessage"></div>
+
 <script>
-document.addEventListener("DOMContentLoaded", function(){
+const intro = document.querySelector(".intro");
+const finalMessage = document.getElementById("finalMessage");
+const music = document.getElementById("bgMusic");
 
-    const loader = document.getElementById("loader");
-    const percent = document.getElementById("percent");
-    const textEl = document.getElementById("text");
-    const music = document.getElementById("music");
-    const screen = document.querySelector(".screen");
+const messages = [
+    "Chúc em 8/3 luôn rạng rỡ như ánh trăng đêm nay 🌙",
+    "Mong mọi điều tốt đẹp nhất sẽ đến với em trong ngày đặc biệt này 💐",
+    "Chúc em luôn xinh đẹp, tự tin và hạnh phúc mỗi ngày ✨",
+    "8/3 vui vẻ nhé cô gái anh thương nhất 💖",
+    "Chúc em thành công trong mọi điều em theo đuổi 🌸",
+    "Mong nụ cười của em luôn hiện diện mỗi ngày 😊",
+    "Chúc em được yêu thương thật nhiều, không chỉ riêng hôm nay 💕",
+    "Em xứng đáng với tất cả những điều dịu dàng nhất 🌷",
+    "Cảm ơn em vì đã xuất hiện trong cuộc đời anh 💫",
+    "Ở bên em là điều khiến anh thấy bình yên nhất 🤍",
+    "Chúc em luôn mạnh mẽ nhưng vẫn giữ được sự mềm mại riêng của mình 🌹",
+    "8/3 này chỉ mong em thật sự vui và không phải lo nghĩ gì cả 🌼",
+    "Anh thích cách em cười hơn bất cứ điều gì 😊",
+    "Dù hôm nay hay những ngày sau, anh vẫn luôn muốn ở cạnh em 💞",
+    "Mãi mãi là vì sao sáng nhất trong bầu trời của anh ⭐"
+];
 
-    let load = 0;
 
-    const loadInterval = setInterval(()=>{
-        load++;
-        percent.innerText = load + "%";
-        if(load >= 100){
-            clearInterval(loadInterval);
-            loader.style.display="none";
-            startTyping();
-        }
-    },20);
+let clickedStars = 0;
 
-    const message = `
-Kết nối thành công...
-Nguồn phát: Năm 2027.
+document.querySelector(".start-btn").onclick = () => {
+    intro.style.display="none";
+    music.play();
+    document.getElementById("guideText").style.opacity="1";
+    createStars(35);
+};
 
-Xin chào Lý.
+document.getElementById("guideText").style.opacity="0";
 
-Nếu em đang đọc được những dòng này,
-nghĩa là anh đã hoàn thành một chặng đường.
-
-Có những ngày trực đêm rất mệt.
-Có những lúc nhớ em nhiều hơn mức cho phép.
-
-Nhưng điều chưa từng thay đổi —
-
-Anh vẫn yêu Lý như ngày 08/03 này.
-Thậm chí nhiều hơn.
-
-Em chính là điểm sáng màu hồng duy nhất
-trong những ngày xanh rêu kỷ luật của anh.
-
-Happy Women’s Day,
-cô gái của một chiến sĩ.
-`;
-
-    let i = 0;
-    let triggered = false;
-
-    function startTyping(){
-        type();
+function createStars(num){
+    for(let i=0;i<num;i++){
+        const star = document.createElement("div");
+        star.className="star";
+        star.style.top = Math.random()*window.innerHeight+"px";
+        star.style.left = Math.random()*window.innerWidth+"px";
+        star.onclick = (e)=> showMessage(star,e);
+        document.body.appendChild(star);
     }
+}
 
-    function type(){
-        if(i < message.length){
+function showMessage(star,e){
+    if(star.clicked) return;
+    star.clicked = true;
+    star.style.background="#ffb3ff"; // đổi màu sao đã đọc
 
-            if(message.substr(i,3) === "Lý"){
-                textEl.innerHTML += "<span class='pink'>Lý</span>";
-                i += 3;
-            } else {
-                textEl.innerHTML += message.charAt(i);
-                i++;
-            }
+    const popup = document.createElement("div");
+    popup.className="popup";
+    popup.innerText = messages[clickedStars % messages.length];
 
-            if(!triggered && textEl.innerText.includes("Xin chào Lý.")){
-                cinematicMoment();
-                triggered = true;
-            }
+    let x = e.clientX;
+    let y = e.clientY;
 
-            setTimeout(type, 28);
-        } else {
-            textEl.innerHTML += "<span class='cursor'></span>";
-        }
+    if(x > window.innerWidth - 200) x -= 160;
+    if(y > window.innerHeight - 120) y -= 100;
+
+    popup.style.left = x + "px";
+    popup.style.top = y + "px";
+
+    document.body.appendChild(popup);
+
+    // tự tắt sau 15 giây
+    setTimeout(()=>{
+        popup.style.opacity="0";
+        setTimeout(()=> popup.remove(),1000);
+    },15000);
+
+    clickedStars++;
+    if(clickedStars === 5){
+        showFinal();
     }
+}
 
-    function cinematicMoment(){
+function showFinal(){
+    finalMessage.style.opacity="1";
+    finalMessage.innerHTML="8/3 này và mãi về sau, anh vẫn muốn ở bên em 💕";
+    createHearts();
+}
 
-        document.body.classList.add("flash");
-        setTimeout(()=>document.body.classList.remove("flash"),300);
-
-        screen.classList.add("zoom");
-
-        music.volume = 0;
-        music.play();
-
-        let fade = setInterval(()=>{
-            if(music.volume < 1){
-                music.volume += 0.05;
-            } else {
-                clearInterval(fade);
-            }
-        },150);
-
-        let heartRain = setInterval(() => {
-
-                for(let j=0;j<12;j++){
-                    createHeart();
-                }
-
-            }, 800);
-
-            /* Dừng sau 12 giây để không lag */
-            setTimeout(()=>{
-                clearInterval(heartRain);
-            }, 12000);
-    }
-
-    function createHeart(){
+function createHearts(){
+    setInterval(()=>{
         const heart = document.createElement("div");
-        heart.innerHTML = "❤";
-        heart.style.position="fixed";
-        heart.style.left = Math.random()*100+"vw";
-        heart.style.top = "100vh";
-        heart.style.fontSize = (Math.random()*25+15)+"px";
-        heart.style.color="#ff6b9d";
-        heart.style.opacity = Math.random();
-        heart.style.animation="floatUp 4s linear forwards";
-
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left = Math.random()*window.innerWidth+"px";
+        heart.style.top = window.innerHeight+"px";
         document.body.appendChild(heart);
-        setTimeout(()=>heart.remove(),4000);
+        setTimeout(()=> heart.remove(),4000);
+    },800);
+}
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
     }
-
-
-});
+}
 </script>
 
 </body>
